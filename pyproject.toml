@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skautoresearch"
+version = "0.1.0"
+description = "LLM-driven search for scikit-learn classifiers and regressors"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Jigyasu" }]
+keywords = ["scikit-learn", "machine-learning", "automl", "llm", "autoresearch"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    # Private parts of aiod are used, see src/skautoresearch/utils/_registry.py.
+    "aiondemand>=0.3.1,<0.4",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.6",
+    "scipy>=1.11",
+]
+
+[project.urls]
+Repository = "https://github.com/jgyasu/skautoresearch"
+Issues = "https://github.com/jgyasu/skautoresearch/issues"
+Changelog = "https://github.com/jgyasu/skautoresearch/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+llm = ["litellm>=1.60"]
+
+[dependency-groups]
+test = ["pytest>=8"]
+lint = ["mypy>=1.13", "ruff>=0.9"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --import-mode=importlib"
+markers = ["live: calls a real LLM, which needs an API key and costs money"]
+filterwarnings = [
+    "error::RuntimeWarning:skautoresearch",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "D"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+packages = ["skautoresearch"]
+mypy_path = "src"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
