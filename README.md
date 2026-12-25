@@ -4,6 +4,10 @@ LLM-driven scouting for scikit-learn and compatible estimators.
 
 skscout finds estimators for your data. You call `fit` on an skscout estimator, and a language model does what you would otherwise do by hand: it proposes a few models, looks at how they score, and uses the results to propose better ones. What you get back is the best model it found as a scikit-learn compatible estimator or a pipeline.
 
+skscout is inspired by sktime's
+[`AutoResearchForecaster`](https://www.sktime.net/docs/api-reference/sktimeforecastingagenticautoresearchforecaster/)
+and Andrej Karpathy's [autoresearch](https://github.com/karpathy/autoresearch).
+
 ## How it works
 
 Unlike in a grid search, you do not choose the models or the settings to try. The LLM does,
@@ -20,10 +24,6 @@ and it learns from each iteration:
 4. **Refine:** The LLM is fed with the scores after cross-validation of all the proposed blueprints and then it proposes the next blueprints to try out.
 
 After the last iteration, the best blueprint is fitted on all of your data. Based on your time and compute budget, change `n_iterations` (default 3) and `n_blueprints` (default 5).
-
-skscout is inspired by sktime's
-[`AutoResearchForecaster`](https://www.sktime.net/docs/api-reference/sktimeforecastingagenticautoresearchforecaster/)
-and Andrej Karpathy's [autoresearch](https://github.com/karpathy/autoresearch).
 
 ## Installation
 
@@ -47,14 +47,14 @@ X, y = load_breast_cancer(return_X_y=True, as_frame=True)
 X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
 
 # The example uses OpenRouter's API and the key is read from the environment.
-# You can choose to use any model provider. The calls in this example are 
+# You can choose to use any model provider. The calls in this example are
 # routed via litellm.
 clf = AutoResearchClassifier(
     llm="openrouter/deepseek/deepseek-v4-flash-0731",
     scoring="roc_auc",
-    verbose=1
+    verbose=1,
 )
-clf.fit(X_train, y_train) # runs the search, then fits the winning model
+clf.fit(X_train, y_train)  # runs the search, then fits the winning model
 
 clf.predict(X_test)
 clf.best_spec_  # the winning model, as text
