@@ -6,8 +6,8 @@ If one of these fails after an update of aiondemand, adapt `_registry`.
 import pytest
 from sklearn.utils import all_estimators
 
-from skautoresearch.exceptions import UnknownEstimatorError
-from skautoresearch.utils import _registry
+from skscout.exceptions import UnknownEstimatorError
+from skscout.utils import _registry
 
 
 def test_every_supported_package_is_found_in_order_of_priority():

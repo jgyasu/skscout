@@ -14,7 +14,7 @@ from sklearn.metrics import get_scorer
 from sklearn.utils import check_array, check_consistent_length, check_scalar
 from sklearn.utils.validation import check_is_fitted, column_or_1d, validate_data
 
-from skautoresearch.core import (
+from skscout.core import (
     CrossValidator,
     ResearchPrompts,
     Search,
@@ -22,8 +22,8 @@ from skautoresearch.core import (
     build_for_task,
     make_ask,
 )
-from skautoresearch.exceptions import NoValidBlueprintError
-from skautoresearch.utils._dataset import ValueMask, describe_features
+from skscout.exceptions import NoValidBlueprintError
+from skscout.utils._dataset import ValueMask, describe_features
 
 
 class BaseAutoResearcher(BaseEstimator):
@@ -177,7 +177,7 @@ def _log_to_stderr(verbose: int) -> Iterator[None]:
     if not verbose:
         yield
         return
-    logger = logging.getLogger("skautoresearch")
+    logger = logging.getLogger("skscout")
     handler = logging.StreamHandler()
     handler.setFormatter(logging.Formatter("[%(name)s] %(message)s"))
     previous_level = logger.level

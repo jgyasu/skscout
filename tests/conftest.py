@@ -2,7 +2,7 @@
 
 import pytest
 
-from skautoresearch.core._blueprint import Blueprint, dump_response
+from skscout.core._blueprint import Blueprint, dump_response
 
 
 class ScriptedLLM:

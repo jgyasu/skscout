@@ -6,8 +6,8 @@ import os
 import pytest
 from sklearn.datasets import load_iris
 
-from skautoresearch import AutoResearchClassifier
-from skautoresearch.core._blueprint import Blueprint, dump_response
+from skscout import AutoResearchClassifier
+from skscout.core._blueprint import Blueprint, dump_response
 
 pytest.importorskip("litellm")
 
@@ -27,12 +27,12 @@ def test_response_is_read_through_litellm():
 
 @pytest.mark.live
 @pytest.mark.skipif(
-    "SKAUTORESEARCH_LIVE_MODEL" not in os.environ,
-    reason="set SKAUTORESEARCH_LIVE_MODEL to a litellm model name to run",
+    "SKSCOUT_LIVE_MODEL" not in os.environ,
+    reason="set SKSCOUT_LIVE_MODEL to a litellm model name to run",
 )
 def test_real_llm_finds_a_model():
     model = AutoResearchClassifier(
-        os.environ["SKAUTORESEARCH_LIVE_MODEL"], n_iterations=2, n_blueprints=2
+        os.environ["SKSCOUT_LIVE_MODEL"], n_iterations=2, n_blueprints=2
     )
     model.fit(*load_iris(return_X_y=True))
     assert model.best_score_ > 0.9

@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from skautoresearch.core._llm import make_ask
+from skscout.core._llm import make_ask
 
 
 def test_missing_llm_tells_what_to_pass():
@@ -19,5 +19,5 @@ def test_params_that_would_be_ignored_are_rejected():
 
 def test_missing_litellm_tells_how_to_install_it(monkeypatch):
     monkeypatch.setitem(sys.modules, "litellm", None)
-    with pytest.raises(ImportError, match=r"skautoresearch\[llm\]"):
+    with pytest.raises(ImportError, match=r"skscout\[llm\]"):
         make_ask("provider/model", None)

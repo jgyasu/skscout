@@ -1,6 +1,6 @@
 """Look up scikit-learn compatible estimator classes in the aiondemand registry.
 
-This is the only module that touches ``aiod``. The public ``aiod.get`` is not used:
+The public ``aiod.get`` is not used:
 
 * it has no notion of package priority, so ``ColumnTransformer`` may resolve to
   sktime's class instead of scikit-learn's;
@@ -21,7 +21,7 @@ from typing import Any
 
 from sklearn.base import ClassifierMixin, RegressorMixin, TransformerMixin
 
-from skautoresearch.exceptions import UnknownEstimatorError
+from skscout.exceptions import UnknownEstimatorError
 
 #: PyPI names of the packages searched, highest priority first.
 PACKAGE_PRIORITY = (

@@ -4,8 +4,8 @@ import pytest
 from sklearn.naive_bayes import GaussianNB
 from sklearn.svm import SVC
 
-from skautoresearch.exceptions import UnknownEstimatorError
-from skautoresearch.utils import _registry
+from skscout.exceptions import UnknownEstimatorError
+from skscout.utils import _registry
 
 SVC_PATH = "sklearn.svm.SVC"
 NAIVE_BAYES_PATH = "sklearn.naive_bayes.GaussianNB"

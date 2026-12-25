@@ -9,9 +9,9 @@ from typing import Any
 import numpy as np
 from sklearn.model_selection import check_cv, cross_val_score
 
-from skautoresearch.core._task import TaskSpec
-from skautoresearch.exceptions import SpecError
-from skautoresearch.utils._builder import build
+from skscout.core._task import TaskSpec
+from skscout.exceptions import SpecError
+from skscout.utils._builder import build
 
 
 def build_for_task(spec: str, task: TaskSpec) -> Any:

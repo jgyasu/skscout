@@ -1,15 +1,18 @@
-# skautoresearch
+# skscout
 
-LLM-driven search for scikit-learn models. An LLM proposes pipelines, each one is
-cross-validated on your data, and the results go back to the LLM so that it can propose
-better ones. The result is an ordinary scikit-learn estimator.
+LLM-driven scouting for scikit-learn compatible estimators.
+
+A blueprint is a complete model, such as a pipeline with all of its settings. An LLM
+scouts for promising ones, each is cross-validated on your data, and the results go back
+to the LLM so that it can find better ones. You get the best blueprint, fitted, as an
+ordinary scikit-learn estimator.
 
 Inspired by sktime's `AutoResearchForecaster` and Karpathy's autoresearch.
 
 ## Installation
 
 ```bash
-pip install "skautoresearch[llm]"
+pip install "skscout[llm]"
 ```
 
 The `llm` extra installs [litellm](https://docs.litellm.ai), which connects to most LLM
@@ -22,7 +25,7 @@ import pandas as pd
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
 
-from skautoresearch import AutoResearchClassifier
+from skscout import AutoResearchClassifier
 
 X, y = load_breast_cancer(return_X_y=True, as_frame=True)
 X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
@@ -64,10 +67,10 @@ the same name, scikit-learn's is used.
 - **Your data.** The LLM receives column names, column types, summary statistics
   (including minimum and maximum), class proportions, scores and error messages. It does
   not receive rows. Text values that an error message quotes are masked, numbers are not.
-- **Safety.** Responses are never executed as code. They are parsed, and can only
-  construct registered estimators from literal arguments. This is not a sandbox, though:
-  the estimators run with your permissions, and some have parameters that read or write
-  files.
+- **Safety.** Responses are only accepted in a restricted form: they can construct
+  registered estimators from literal arguments, and nothing else. This is not a sandbox,
+  though: the estimators run with your permissions, and some have parameters that read or
+  write files.
 - **Scores.** `best_score_` is the best of many tries, so it is optimistic. Use held-out
   data for an honest estimate.
 - **Run time.** There is no time limit per blueprint. Try a sample first if your dataset is
@@ -85,7 +88,7 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
 
 The tests replay scripted LLM responses and need no API key. To also test a real LLM, set
-`SKAUTORESEARCH_LIVE_MODEL` to a litellm model name and run `uv run pytest -m live`.
+`SKSCOUT_LIVE_MODEL` to a litellm model name and run `uv run pytest -m live`.
 
 The code is in three layers, each of which only imports from those below it:
 

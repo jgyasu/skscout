@@ -1,4 +1,4 @@
-"""Exceptions raised by skautoresearch."""
+"""Exceptions raised by skscout."""
 
 
 class SpecError(ValueError):

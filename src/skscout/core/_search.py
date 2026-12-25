@@ -13,9 +13,9 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Protocol, cast
 
-from skautoresearch.core._blueprint import Blueprint, Trial, parse_response
-from skautoresearch.exceptions import ResponseError, SpecError
-from skautoresearch.utils._builder import normalize
+from skscout.core._blueprint import Blueprint, Trial, parse_response
+from skscout.exceptions import ResponseError, SpecError
+from skscout.utils._builder import normalize
 
 logger = logging.getLogger(__name__)
 

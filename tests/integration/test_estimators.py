@@ -15,12 +15,12 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.utils.estimator_checks import parametrize_with_checks
 
-from skautoresearch import (
+from skscout import (
     AutoResearchClassifier,
     AutoResearchRegressor,
     NoValidBlueprintError,
 )
-from skautoresearch.core._blueprint import Blueprint, dump_response
+from skscout.core._blueprint import Blueprint, dump_response
 
 
 # The checks include data with missing values, hence the imputers.
@@ -125,6 +125,16 @@ def test_wrong_kind_of_estimator_is_not_accepted(scripted_llm):
     assert "not a classifier" in model.history_[0].error
 
 
+def test_specs_that_are_no_estimator_fail_like_any_other(scripted_llm):
+    # They are safe, so they are constructed, and must be sorted out afterwards.
+    wrong = ["42", "SVC", "[SVC()]", "Pipeline([('model', SVC)])"]
+    llm = scripted_llm([*wrong, "DummyClassifier()"])
+    model = AutoResearchClassifier(llm, n_iterations=1, n_fix_attempts=0)
+    model.fit(*load_iris(return_X_y=True))
+    assert [trial.spec for trial in model.history_ if trial.error] == wrong
+    assert model.best_spec_ == "DummyClassifier()"
+
+
 def test_scoring_selects_the_blueprint(scripted_llm):
     # On imbalanced data, always predicting the majority has the best accuracy here.
     rng = np.random.default_rng(0)
@@ -198,7 +208,7 @@ def test_invalid_limits_are_rejected_before_calling_the_llm(scripted_llm, name):
 
 
 def test_verbose_shows_progress_and_leaves_logging_as_it_was(scripted_llm, capsys):
-    logger = logging.getLogger("skautoresearch")
+    logger = logging.getLogger("skscout")
     before = (logger.level, list(logger.handlers))
     llm = scripted_llm(["DummyClassifier()"])
     model = AutoResearchClassifier(llm, n_iterations=1, verbose=1)

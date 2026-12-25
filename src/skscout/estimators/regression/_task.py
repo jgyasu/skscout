@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 from sklearn.base import is_regressor
 
-from skautoresearch.core import Blueprint, TaskSpec
+from skscout.core import Blueprint, TaskSpec
 
 
 def _describe_numbers(y: np.ndarray) -> str:

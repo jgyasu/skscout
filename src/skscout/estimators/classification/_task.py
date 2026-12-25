@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 from sklearn.base import is_classifier
 
-from skautoresearch.core import Blueprint, TaskSpec
+from skscout.core import Blueprint, TaskSpec
 
 
 def _describe_classes(y: np.ndarray) -> str:

@@ -2,8 +2,8 @@
 
 import pytest
 
-from skautoresearch.core._blueprint import Blueprint, dump_response, parse_response
-from skautoresearch.exceptions import ResponseError
+from skscout.core._blueprint import Blueprint, dump_response, parse_response
+from skscout.exceptions import ResponseError
 
 BLUEPRINT = Blueprint(name="a", spec="SVC()", reason="because")
 

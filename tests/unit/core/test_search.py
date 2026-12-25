@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from skautoresearch.core._search import Search
+from skscout.core._search import Search
 
 
 class EchoPrompts:

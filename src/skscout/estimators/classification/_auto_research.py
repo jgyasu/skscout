@@ -9,8 +9,8 @@ from sklearn.base import ClassifierMixin
 from sklearn.utils.metaestimators import available_if
 from sklearn.utils.multiclass import check_classification_targets
 
-from skautoresearch.estimators._base import BaseAutoResearcher
-from skautoresearch.estimators.classification._task import CLASSIFICATION
+from skscout.estimators._base import BaseAutoResearcher
+from skscout.estimators.classification._task import CLASSIFICATION
 
 
 def _best_estimator_has(method: str) -> Any:
@@ -79,7 +79,7 @@ class AutoResearchClassifier(ClassifierMixin, BaseAutoResearcher):
     Examples
     --------
     >>> from sklearn.datasets import load_breast_cancer
-    >>> from skautoresearch import AutoResearchClassifier
+    >>> from skscout import AutoResearchClassifier
     >>> X, y = load_breast_cancer(return_X_y=True, as_frame=True)
     >>> model = AutoResearchClassifier(
     ...     "anthropic/claude-opus-5-6", scoring="roc_auc"

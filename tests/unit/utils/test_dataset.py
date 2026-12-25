@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 from scipy import sparse
 
-from skautoresearch.utils._dataset import (
+from skscout.utils._dataset import (
     MAX_COLUMNS_DESCRIBED,
     ValueMask,
     describe_features,

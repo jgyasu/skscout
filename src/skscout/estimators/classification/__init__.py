@@ -1,6 +1,6 @@
 """The classifiers."""
 
-from skautoresearch.estimators.classification._auto_research import (
+from skscout.estimators.classification._auto_research import (
     AutoResearchClassifier,
 )
 

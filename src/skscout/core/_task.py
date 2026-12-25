@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 
-from skautoresearch.core._blueprint import Blueprint
+from skscout.core._blueprint import Blueprint
 
 
 @dataclass(frozen=True)

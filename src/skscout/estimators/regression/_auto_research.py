@@ -7,8 +7,8 @@ from typing import Any
 import numpy as np
 from sklearn.base import RegressorMixin
 
-from skautoresearch.estimators._base import BaseAutoResearcher
-from skautoresearch.estimators.regression._task import REGRESSION
+from skscout.estimators._base import BaseAutoResearcher
+from skscout.estimators.regression._task import REGRESSION
 
 
 class AutoResearchRegressor(RegressorMixin, BaseAutoResearcher):
@@ -70,7 +70,7 @@ class AutoResearchRegressor(RegressorMixin, BaseAutoResearcher):
     Examples
     --------
     >>> from sklearn.datasets import load_diabetes
-    >>> from skautoresearch import AutoResearchRegressor
+    >>> from skscout import AutoResearchRegressor
     >>> X, y = load_diabetes(return_X_y=True, as_frame=True)
     >>> model = AutoResearchRegressor(
     ...     "anthropic/claude-opus-5-6", scoring="neg_mean_absolute_error"

@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from skautoresearch.core._blueprint import RESPONSE_SCHEMA
-from skautoresearch.core._search import Ask, Message
+from skscout.core._blueprint import RESPONSE_SCHEMA
+from skscout.core._search import Ask, Message
 
 _DEFAULTS: dict[str, Any] = {
     "num_retries": 3,
@@ -44,7 +44,7 @@ def make_ask(
         import litellm
     except ImportError as error:
         raise ImportError(
-            f"llm={llm!r} requires litellm: pip install 'skautoresearch[llm]'. "
+            f"llm={llm!r} requires litellm: pip install 'skscout[llm]'. "
             "Alternatively, pass a callable as 'llm'."
         ) from error
 

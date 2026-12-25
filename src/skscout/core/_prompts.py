@@ -6,12 +6,12 @@ import inspect
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
-from skautoresearch.core._blueprint import Trial, dump_response
-from skautoresearch.core._search import Message
-from skautoresearch.core._task import TaskSpec
-from skautoresearch.exceptions import ResponseError, SpecError
-from skautoresearch.utils import _registry
-from skautoresearch.utils._builder import class_names
+from skscout.core._blueprint import Trial, dump_response
+from skscout.core._search import Message
+from skscout.core._task import TaskSpec
+from skscout.exceptions import ResponseError, SpecError
+from skscout.utils import _registry
+from skscout.utils._builder import class_names
 
 MAX_ERROR_LENGTH = 500
 

@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from skautoresearch.exceptions import ResponseError
+from skscout.exceptions import ResponseError
 
 logger = logging.getLogger(__name__)
 
