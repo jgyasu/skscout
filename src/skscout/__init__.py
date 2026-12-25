@@ -1,4 +1,4 @@
-"""LLM-driven scouting for scikit-learn compatible estimators."""
+"""LLM-driven scouting for scikit-learn and compatible estimators."""
 
 from importlib.metadata import version
 

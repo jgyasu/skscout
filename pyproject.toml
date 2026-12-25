@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "skscout"
 version = "0.1.0"
-description = "LLM-driven scouting for scikit-learn compatible estimators"
+description = "LLM-driven scouting for scikit-learn and compatible estimators"
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
@@ -50,6 +50,9 @@ llm = [
 [dependency-groups]
 test = ["pytest>=8"]
 lint = ["mypy>=1.13", "ruff>=0.9"]
+dev = [
+    "ipykernel>=7.4.0",
+]
 
 [tool.hatch.build.targets.sdist]
 include = ["/src", "/tests", "/CHANGELOG.md"]

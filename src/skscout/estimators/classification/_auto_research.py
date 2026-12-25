@@ -44,8 +44,15 @@ class AutoResearchClassifier(ClassifierMixin, BaseAutoResearcher):
         A scikit-learn scorer or its name. Defaults to ``"accuracy"``. It selects the
         blueprint, while the ``score`` method always reports accuracy.
     cv : int, splitter or iterable, default=5
-        Cross-validation strategy, as in scikit-learn. All blueprints are scored on the
-        same splits.
+        Cross-validation strategy. All blueprints are scored on the same splits. Pass
+
+        - an int, for the number of folds of a ``StratifiedKFold`` without shuffling,
+        - a scikit-learn splitter, such as ``StratifiedKFold(5, shuffle=True)``,
+          ``ShuffleSplit()`` or ``TimeSeriesSplit()``, or
+        - an iterable of (train, test) index arrays.
+
+        Splitters that need ``groups`` cannot be passed directly. Pass their splits
+        instead, as in ``list(GroupKFold(5).split(X, y, groups))``.
     n_jobs : int, default=None
         Number of cross-validation folds to run in parallel.
     llm_params : dict, default=None
