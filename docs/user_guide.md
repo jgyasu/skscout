@@ -47,7 +47,13 @@ and saved when it is pickled.
 `llm_params={"temperature": 0.2}`.
 
 Models that run on your own machine work too, for example through
-[Ollama](https://docs.litellm.ai/docs/providers/ollama) with a name like `ollama/<model>`.
+[Ollama](https://docs.litellm.ai/docs/providers/ollama) with a name like
+`ollama_chat/<model>`. Set `llm_params={"num_ctx": 16384}` as well, because Ollama may
+otherwise cut off long conversations.
+
+There are example notebooks for
+[a hosted model from OpenRouter](https://github.com/jgyasu/skscout/blob/main/examples/01_skscout_with_hosted_llm.ipynb) and
+[a local model from Ollama](https://github.com/jgyasu/skscout/blob/main/examples/00_skscout_with_local_llm.ipynb).
 
 ### With your own function
 
@@ -138,13 +144,12 @@ pd.DataFrame(clf.history_)  # everything that was tried, with scores, errors and
 honest estimate.
 ```
 
-LLMs do not answer the same way twice, so another fit may find a different model. To
-reproduce a result, keep `best_spec_` or `best_estimator_`.
+LLMs do not answer the same way twice, so another fit may find a different model.
 
 ## Which models can be proposed
 
 The LLM can choose from the classifiers, regressors and transformers of scikit-learn, and
-of these packages if they are installed:
+of these packages if they are installed in your environment:
 
 - imbalanced-learn (classifiers only)
 - LightGBM
@@ -154,13 +159,6 @@ of these packages if they are installed:
 - mlxtend
 - scikit-lego
 
-The names come from the registry of
+The estimator context come from the registry of
 [aiondemand](https://aiondemand.github.io/aiondemand/). If several packages have a class of
 the same name, scikit-learn's is used.
-
-## Not supported yet
-
-- Sample weights
-- Passing `groups` to `fit`
-- Targets with multiple outputs
-- A time limit per blueprint

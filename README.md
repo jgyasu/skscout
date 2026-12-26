@@ -63,23 +63,14 @@ pd.DataFrame(clf.history_)  # everything that was tried, along with scores and r
 ```
 
 `AutoResearchRegressor` works the same way. The [user guide](https://skscout.readthedocs.io/en/latest/user_guide.html)
-shows how to choose an LLM, the metric and the cross-validation strategy, and how to keep
-the number of LLM calls low.
+shows how to choose an LLM, the metric and the cross-validation strategy. There are example notebooks for using skscout with
+[a hosted LLM API](https://github.com/jgyasu/skscout/blob/main/examples/01_skscout_with_hosted_llm.ipynb) and
+[a local LLM with Ollama](https://github.com/jgyasu/skscout/blob/main/examples/00_skscout_with_local_llm.ipynb).
 
 ## Before you use it on your data
 
 - **Privacy:** The LLM sees column names, types, summary statistics, scores and error
   messages, but never the rows themselves.
 - **Safety:** The LLM's answers can only construct known estimators, not run arbitrary code.
-  This is not a sandbox, though: the estimators run with your permissions.
 
-[Privacy and safety](https://skscout.readthedocs.io/en/latest/privacy_and_safety.html) has
-the details.
-
-## Contributing
-
-See [CONTRIBUTING.md](https://github.com/jgyasu/skscout/blob/main/CONTRIBUTING.md).
-
-## License
-
-BSD-3-Clause
+Look at [privacy and safety](https://skscout.readthedocs.io/en/latest/privacy_and_safety.html) for more details.

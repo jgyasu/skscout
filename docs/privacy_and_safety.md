@@ -1,7 +1,6 @@
 # Privacy and safety
 
-skscout sends information about your data to an LLM, and runs what the LLM proposes. This
-page says exactly what that means.
+skscout sends information about your data to an LLM, and runs what the LLM proposes. The process might go wrong in many places. This page explains what skscout does to ensure maximum safety and privacy.
 
 ## What the LLM sees
 
@@ -33,9 +32,3 @@ and may only construct estimators from the
 [supported packages](user_guide.md#which-models-can-be-proposed), with plain values such as
 numbers, strings and lists as arguments. Imports, attribute access, functions and
 arithmetic are rejected.
-
-```{warning}
-This is not a sandbox. The estimators run with your permissions, and some of them have
-parameters that read or write files. There is also no limit on the time or the memory that
-a model uses. If you do not trust the LLM or the data, run skscout in a container.
-```

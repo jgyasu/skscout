@@ -25,6 +25,16 @@ def test_response_is_read_through_litellm():
     assert json.loads(model.conversation_[-1]["content"]) == json.loads(response)
 
 
+def test_failed_call_reports_the_real_error():
+    """litellm's retries need a package that it does not declare, see pyproject.toml."""
+    model = AutoResearchClassifier(
+        "openai/gpt-4o-mini",
+        llm_params={"mock_response": ValueError("wrong key"), "api_key": "unused"},
+    )
+    with pytest.raises(Exception, match="wrong key"):
+        model.fit(*load_iris(return_X_y=True))
+
+
 @pytest.mark.live
 @pytest.mark.skipif(
     "SKSCOUT_LIVE_MODEL" not in os.environ,
