@@ -18,6 +18,7 @@ from skscout.utils import _registry
 
 
 def _parse(spec: str) -> ast.expr:
+    """Parse ``spec`` into a syntax tree without running it, or raise ``SpecError``."""
     try:
         return ast.parse(spec.strip(), mode="eval").body
     except (SyntaxError, ValueError, RecursionError, MemoryError) as error:

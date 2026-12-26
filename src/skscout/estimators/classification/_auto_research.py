@@ -14,6 +14,7 @@ from skscout.estimators.classification._task import CLASSIFICATION
 
 
 def _best_estimator_has(method: str) -> Any:
+    """Return a decorator that hides a method the best estimator does not have."""
     # Before fitting, `best_estimator_` is missing, which hides the method as well.
     return available_if(lambda self: hasattr(self.best_estimator_, method))
 
@@ -105,15 +106,39 @@ class AutoResearchClassifier(ClassifierMixin, BaseAutoResearcher):
 
     @_best_estimator_has("predict_proba")
     def predict_proba(self, X: Any) -> np.ndarray:
-        """Predict class probabilities, if the best estimator supports it."""
+        """Predict class probabilities, if the best estimator supports it.
+
+        Parameters
+        ----------
+        X : DataFrame, array or sparse matrix of shape (n_samples, n_features)
+            Data with the same features as in ``fit``.
+
+        Returns
+        -------
+        proba : ndarray of shape (n_samples, n_classes)
+            Probabilities, with the classes in the order of ``classes_``.
+        """
         return self._delegate("predict_proba", X)
 
     @_best_estimator_has("decision_function")
     def decision_function(self, X: Any) -> np.ndarray:
-        """Return confidence scores, if the best estimator supports it."""
+        """Return confidence scores, if the best estimator supports it.
+
+        Parameters
+        ----------
+        X : DataFrame, array or sparse matrix of shape (n_samples, n_features)
+            Data with the same features as in ``fit``.
+
+        Returns
+        -------
+        scores : ndarray of shape (n_samples,) or (n_samples, n_classes)
+            Higher means more confident. For two classes, usually one score per
+            sample, which is for ``classes_[1]``.
+        """
         return self._delegate("decision_function", X)
 
     def _check_y(self, y: Any) -> np.ndarray:
+        """Check that ``y`` also contains class labels, not continuous values."""
         y = super()._check_y(y)
         check_classification_targets(y)
         return y

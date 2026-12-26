@@ -62,74 +62,23 @@ clf.best_estimator_  # the same, fitted
 pd.DataFrame(clf.history_)  # everything that was tried, along with scores and reasoning
 ```
 
-`AutoResearchRegressor` works the same way.
+`AutoResearchRegressor` works the same way. The [user guide](https://skscout.readthedocs.io/en/latest/user_guide.html)
+shows how to choose an LLM, the metric and the cross-validation strategy, and how to keep
+the number of LLM calls low.
 
-If you don't want to use litellm, pass a function defined from chat messages to the response text:
+## Before you use it on your data
 
-```python
-def my_llm(messages: list[dict[str, str]]) -> str: ...
+- **Privacy:** The LLM sees column names, types, summary statistics, scores and error
+  messages, but never the rows themselves.
+- **Safety:** The LLM's answers can only construct known estimators, not run arbitrary code.
+  This is not a sandbox, though: the estimators run with your permissions.
 
+[Privacy and safety](https://skscout.readthedocs.io/en/latest/privacy_and_safety.html) has
+the details.
 
-clf = AutoResearchClassifier(my_llm)
-```
+## Contributing
 
-A fit makes at most `n_iterations * (1 + n_blueprints * n_fix_attempts)` LLM calls, which
-is 18 by default, and 3 if nothing needs fixing.
-
-## Which models can be proposed
-
-Everything from scikit-learn, and if installed, from imbalanced-learn (classifiers only),
-LightGBM, CatBoost, XGBoost (classifier only), feature-engine, mlxtend and scikit-lego. The
-names come from the registry of
-[aiondemand](https://pypi.org/project/aiondemand/). If several packages have a class of
-the same name, scikit-learn's is used.
-
-## Good to know
-
-- **Your data.** The LLM receives column names, column types, summary statistics
-  (including minimum and maximum), class proportions, scores and error messages. It does
-  not receive rows. Text values that an error message quotes are masked, numbers are not.
-- **Safety.** Responses are only accepted in a restricted form: they can construct
-  registered estimators from literal arguments, and nothing else. This is not a sandbox,
-  though: the estimators run with your permissions, and some have parameters that read or
-  write files.
-- **Scores.** `best_score_` is the best of many tries, so it is optimistic. Use held-out
-  data for an honest estimate.
-- **Run time.** There is no time limit per blueprint. Try a sample first if your dataset is
-  large.
-- **Reproducibility.** LLMs do not answer the same way twice. To reproduce a result, keep
-  `best_spec_` or `best_estimator_`.
-- **Not supported yet.** Sample weights, grouped cross-validation, multi-output targets.
-
-## Development
-
-```bash
-uv sync --all-groups --extra llm
-uv run pytest
-uv run ruff check . && uv run ruff format --check . && uv run mypy
-```
-
-The tests replay scripted LLM responses and need no API key. To also test a real LLM, set
-`SKSCOUT_LIVE_MODEL` to a litellm model name and run `uv run pytest -m live`.
-
-The code is in three layers, each of which only imports from those below it:
-
-- `estimators`: the public classes, in one subpackage per kind of estimator
-- `core`: the research loop, prompts, evaluation and access to the LLM
-- `utils`: the estimator registry, the spec parser and the dataset description
-
-To support another kind of estimator, add a subpackage to `estimators` with a `TaskSpec`
-and a class, like `regression`. Tasks without a target also need their own evaluation in
-`core/_evaluation.py`.
-
-To add another search method for an existing kind, add a file to its subpackage. Name the
-class after the method, followed by the kind (`<Method>Classifier`), and the file after the
-method (`_<method>.py`). Variations of the same method are parameters, not classes.
-
-To release, set the version in `pyproject.toml`, update `CHANGELOG.md` and publish a
-GitHub release. The `publish` workflow uploads it by
-[trusted publishing](https://docs.pypi.org/trusted-publishers/), which has to be set up
-on PyPI once, for the workflow `publish.yml` and the environment `pypi`.
+See [CONTRIBUTING.md](https://github.com/jgyasu/skscout/blob/main/CONTRIBUTING.md).
 
 ## License
 

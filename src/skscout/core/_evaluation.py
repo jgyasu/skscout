@@ -38,6 +38,21 @@ class CrossValidator:
         scorer: Callable[..., float],
         n_jobs: int | None,
     ) -> None:
+        """Draw the splits.
+
+        Parameters
+        ----------
+        X, y : array-like
+            The data to score on.
+        task : TaskSpec
+            What the estimators have to solve.
+        cv : int, splitter or iterable
+            Cross-validation strategy, as in scikit-learn.
+        scorer : callable
+            Called as ``scorer(estimator, X, y)``, higher is better.
+        n_jobs : int or None
+            Number of folds to run in parallel.
+        """
         self._X = X
         self._y = y
         self._task = task

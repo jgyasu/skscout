@@ -43,6 +43,7 @@ _MIXINS = {
 
 
 def _pypi_name(package: Any) -> str:
+    """Return a package's PyPI name, spelled as in PACKAGE_PRIORITY."""
     return str(package.get_class_tag("pkg_pypi_name")).replace("_", "-").lower()
 
 
@@ -58,6 +59,7 @@ def _packages() -> tuple[Any, ...]:
 
 @cache
 def _is_installed(pypi_name: str) -> bool:
+    """Whether a package is installed, without importing it."""
     try:
         version(pypi_name)
     except PackageNotFoundError:

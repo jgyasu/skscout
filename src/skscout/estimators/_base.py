@@ -47,6 +47,7 @@ class BaseAutoResearcher(BaseEstimator):
         llm_params: dict[str, Any] | None = None,
         verbose: int = 0,
     ) -> None:
+        """Store the parameters. They are checked in ``fit``, as in scikit-learn."""
         self.llm = llm
         self.n_iterations = n_iterations
         self.n_blueprints = n_blueprints
@@ -120,10 +121,22 @@ class BaseAutoResearcher(BaseEstimator):
         return self
 
     def predict(self, X: Any) -> np.ndarray:
-        """Predict with the best estimator."""
+        """Predict with the best estimator.
+
+        Parameters
+        ----------
+        X : DataFrame, array or sparse matrix of shape (n_samples, n_features)
+            Data with the same features as in ``fit``.
+
+        Returns
+        -------
+        y_pred : ndarray of shape (n_samples,)
+            Predicted target.
+        """
         return self._delegate("predict", X)
 
     def _delegate(self, method: str, X: Any) -> np.ndarray:
+        """Check ``X`` and pass it to a method of the best estimator."""
         check_is_fitted(self)
         X = self._check_X(X, reset=False)
         return getattr(self.best_estimator_, method)(X)
@@ -144,6 +157,7 @@ class BaseAutoResearcher(BaseEstimator):
         return X
 
     def _check_y(self, y: Any) -> np.ndarray:
+        """Return ``y`` as a one-dimensional array without missing values."""
         if y is None:
             raise ValueError(
                 f"{type(self).__name__} requires y to be passed, but the target y is "
@@ -153,15 +167,18 @@ class BaseAutoResearcher(BaseEstimator):
         return check_array(y, ensure_2d=False, dtype=None, input_name="y")
 
     def _metric_name(self) -> str:
+        """Return the name of the metric to tell the LLM."""
         scoring = self.scoring or self._task.default_scoring
         if isinstance(scoring, str):
             return scoring
         return getattr(scoring, "__name__", None) or repr(scoring)
 
     def __sklearn_is_fitted__(self) -> bool:
+        """Tell scikit-learn whether ``fit`` has finished."""
         return hasattr(self, "best_estimator_")
 
     def __sklearn_tags__(self) -> Any:
+        """Tell scikit-learn which kinds of input are accepted."""
         tags = super().__sklearn_tags__()
         # What the data may contain is up to the blueprints.
         tags.input_tags.sparse = True

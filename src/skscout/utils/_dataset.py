@@ -41,6 +41,7 @@ def describe_features(X: Any) -> str:
 
 
 def _describe_column(column: pd.Series) -> str:
+    """Summarize one column by its type, missing values and statistics."""
     parts = [str(column.dtype), f"{column.isna().mean():.1%} missing"]
     if _is_numeric(column):
         parts.append(
@@ -54,6 +55,7 @@ def _describe_column(column: pd.Series) -> str:
 
 
 def _is_numeric(column: pd.Series) -> bool:
+    """Whether a column holds numbers. Booleans do not count."""
     is_bool = pd.api.types.is_bool_dtype(column)
     return pd.api.types.is_numeric_dtype(column) and not is_bool
 
@@ -67,11 +69,13 @@ class ValueMask:
     """
 
     def __init__(self, X: Any, y: Any) -> None:
+        """Keep the data. Its values are only collected once there is text to mask."""
         self._X = X
         self._y = y
 
     @cached_property
     def _values(self) -> frozenset[str]:
+        """The distinct text values in the data, as they look in an error message."""
         if sparse.issparse(self._X):
             columns = []
         else:

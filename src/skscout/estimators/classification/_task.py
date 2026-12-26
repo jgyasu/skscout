@@ -9,6 +9,7 @@ from skscout.core import Blueprint, TaskSpec
 
 
 def _describe_classes(y: np.ndarray) -> str:
+    """Summarize a target by its class proportions, without naming the classes."""
     counts = np.sort(np.unique(y, return_counts=True)[1])[::-1]
     shares = ", ".join(f"{share:.1%}" for share in counts[:20] / counts.sum())
     more = ", ..." if len(counts) > 20 else ""

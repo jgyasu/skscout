@@ -90,4 +90,5 @@ class AutoResearchRegressor(RegressorMixin, BaseAutoResearcher):
     _task = REGRESSION
 
     def _check_y(self, y: Any) -> np.ndarray:
+        """Return the checked ``y`` as floats."""
         return super()._check_y(y).astype(float)

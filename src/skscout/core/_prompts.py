@@ -121,6 +121,7 @@ Your response could not be read: {error}
 Propose {self.n_blueprints} blueprints. Respond with the JSON object only."""
 
     def _error(self, trial: Trial) -> str:
+        """Return a trial's error on one line, masked and cut to a maximum length."""
         # Mask before cutting, or else a value could lose its closing quote and slip by.
         error = " ".join(self.mask(trial.error or "", trial.spec).split())
         if len(error) > MAX_ERROR_LENGTH:
@@ -129,6 +130,7 @@ Propose {self.n_blueprints} blueprints. Respond with the JSON object only."""
 
 
 def _signatures(spec: str) -> str:
+    """List the constructor signatures of the classes in ``spec``, one per line."""
     try:
         names = class_names(spec)
     except SpecError:

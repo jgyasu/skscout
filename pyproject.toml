@@ -34,6 +34,7 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://skscout.readthedocs.io"
 Repository = "https://github.com/jgyasu/skscout"
 Issues = "https://github.com/jgyasu/skscout/issues"
 Changelog = "https://github.com/jgyasu/skscout/blob/main/CHANGELOG.md"
@@ -52,6 +53,12 @@ test = ["pytest>=8"]
 lint = ["mypy>=1.13", "ruff>=0.9"]
 dev = [
     "ipykernel>=7.4.0",
+]
+docs = [
+    "furo>=2024.8.6",
+    "myst-parser>=4",
+    "sphinx>=8",
+    "sphinx-copybutton>=0.5",
 ]
 
 [tool.hatch.build.targets.sdist]

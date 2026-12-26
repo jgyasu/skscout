@@ -1,0 +1,35 @@
+"""Configuration of the documentation."""
+
+from importlib.metadata import version as get_version
+
+project = "skscout"
+author = "Jigyasu"
+copyright = "2026, skscout developers"
+version = release = get_version("skscout")
+
+extensions = [
+    "myst_parser",
+    "sphinx.ext.autodoc",
+    "sphinx.ext.autosummary",
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.napoleon",
+    "sphinx_copybutton",
+]
+
+templates_path = ["_templates"]
+exclude_patterns = ["_build", "_templates"]
+
+# The docstrings describe parameters by words such as "int, splitter or iterable".
+autodoc_typehints = "none"
+autodoc_member_order = "bysource"
+napoleon_google_docstring = False
+
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3", None),
+    "sklearn": ("https://scikit-learn.org/stable", None),
+}
+
+myst_heading_anchors = 3
+
+html_theme = "furo"
+html_title = "skscout"

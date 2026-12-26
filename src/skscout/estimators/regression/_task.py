@@ -9,6 +9,7 @@ from skscout.core import Blueprint, TaskSpec
 
 
 def _describe_numbers(y: np.ndarray) -> str:
+    """Summarize a target by its mean, standard deviation and percentiles."""
     low, median, high = np.percentile(y, [5, 50, 95])
     return (
         f"mean {np.mean(y):.4g}, std {np.std(y):.4g}, "

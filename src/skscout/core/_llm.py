@@ -51,6 +51,7 @@ def make_ask(
     params = {**_DEFAULTS, **(llm_params or {})}
 
     def ask(messages: list[Message]) -> str:
+        """Send the conversation through litellm and return the response text."""
         response = litellm.completion(model=llm, messages=messages, **params)
         return response.choices[0].message.content or ""
 

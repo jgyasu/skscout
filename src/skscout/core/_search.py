@@ -102,6 +102,10 @@ class Search:
                 return
 
     def _run_round(self, iteration: int) -> None:
+        """Ask for blueprints, try each, and queue the request for the next round.
+
+        An unreadable response uses up the round. The LLM is then asked again.
+        """
         try:
             blueprints = self._propose(self.messages)
         except ResponseError as error:
@@ -179,5 +183,6 @@ class _AskFailed(Exception):
     """Carries an error out of ``ask``, apart from errors in the loop itself."""
 
     def __init__(self, error: Exception) -> None:
+        """Wrap ``error``, the exception that ``ask`` raised."""
         super().__init__(str(error))
         self.error = error

@@ -50,8 +50,12 @@ class Trial:
 
     Attributes
     ----------
-    name, spec, reason : str
-        As proposed by the LLM.
+    name : str
+        A short name, given by the LLM.
+    spec : str
+        The estimator, as text.
+    reason : str
+        Why the LLM proposed it.
     iteration : int
         The round it was proposed in, starting at 1.
     score : float or None
