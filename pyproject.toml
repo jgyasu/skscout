@@ -26,7 +26,7 @@ classifiers = [
 ]
 dependencies = [
     # Private parts of aiod are used, see _registry.py and _builder.py in utils.
-    "aiondemand>=0.4,<0.5",
+    "aiondemand>=0.4.1,<0.5",
     "numpy>=1.26",
     "pandas>=2.1",
     "scikit-learn>=1.6",
@@ -43,8 +43,7 @@ Changelog = "https://github.com/jgyasu/skscout/blob/main/CHANGELOG.md"
 llm = [
     # 1.82.7, 1.82.8 and 1.107.0 contained malware that steals credentials, see
     # https://osv.dev/vulnerability/MAL-2026-2144. PyPI removed them, mirrors may not have.
-    # 1.95.0 has no macOS wheels, but would be chosen because aiondemand 0.4.0 requires
-    # aiohttp<3.14, which rules out later versions.
+    # 1.95.0 has no macOS wheels.
     "litellm>=1.60,!=1.82.7,!=1.82.8,!=1.107.0,!=1.95.0",
     # litellm needs it for retries, but does not declare it. Without it, any failed call
     # is reported as a missing package.
