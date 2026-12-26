@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="https://raw.githubusercontent.com/jgyasu/skscout/main/docs/_static/skscout.png" alt="skscout logo: a fluffy white dog with glasses and a magnifying glass" width="240">
+</p>
+
 # skscout
 
 LLM-driven scouting for scikit-learn and compatible estimators.
