@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "skscout"
-version = "0.1.0"
+version = "0.1.1"
 description = "LLM-driven scouting for scikit-learn and compatible estimators"
 readme = "README.md"
 license = "BSD-3-Clause"
@@ -21,6 +21,8 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Typing :: Typed",
 ]
