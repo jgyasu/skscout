@@ -1,10 +1,10 @@
-<p align="left">
+<p align="center">
   <img src="https://raw.githubusercontent.com/jgyasu/skscout/main/docs/_static/skscout.png" alt="skscout logo: a fluffy white dog with glasses and a magnifying glass" width="240">
 </p>
 
-# skscout
+<h1 align="center">skscout</h1>
 
-LLM-driven scouting for scikit-learn and compatible estimators.
+<p align="center">LLM-driven scouting for scikit-learn and compatible estimators.</p>
 
 skscout finds estimators for your data. You call `fit` on an skscout estimator, and a language model does what you would otherwise do by hand: it proposes a few models, looks at how they score, and uses the results to propose better ones. What you get back is the best model it found as a scikit-learn compatible estimator or a pipeline.
 
