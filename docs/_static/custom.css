@@ -1,0 +1,18 @@
+/* Tables in notebook outputs: light borders, and scroll instead of overflowing. */
+div.cell_output .output.text_html:has(table.dataframe) {
+  overflow-x: auto;
+}
+
+div.cell_output table.dataframe {
+  border: none;
+  border-collapse: collapse;
+  font-size: var(--font-size--small);
+}
+
+div.cell_output table.dataframe :is(th, td) {
+  border: none;
+  border-bottom: 1px solid var(--color-background-border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}

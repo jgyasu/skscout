@@ -52,8 +52,8 @@ Models that run on your own machine work too, for example through
 otherwise cut off long conversations.
 
 There are example notebooks for
-[a hosted model from OpenRouter](https://github.com/jgyasu/skscout/blob/main/examples/01_skscout_with_hosted_llm.ipynb) and
-[a local model from Ollama](https://github.com/jgyasu/skscout/blob/main/examples/00_skscout_with_local_llm.ipynb).
+[a hosted model from OpenRouter](examples/01_skscout_with_hosted_llm.ipynb) and
+[a local model from Ollama](examples/00_skscout_with_local_llm.ipynb).
 
 ### With your own function
 

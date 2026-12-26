@@ -59,7 +59,7 @@ dev = [
 ]
 docs = [
     "furo>=2024.8.6",
-    "myst-parser>=4",
+    "myst-nb>=1.2",
     "sphinx>=8",
     "sphinx-copybutton>=0.5",
 ]

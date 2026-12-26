@@ -8,7 +8,7 @@ copyright = "2026, skscout developers"
 version = release = get_version("skscout")
 
 extensions = [
-    "myst_parser",
+    "myst_nb",
     "sphinx.ext.autodoc",
     "sphinx.ext.autosummary",
     "sphinx.ext.intersphinx",
@@ -31,7 +31,12 @@ intersphinx_mapping = {
 
 myst_heading_anchors = 3
 
+# The notebooks call an LLM, so the docs show their saved outputs.
+nb_execution_mode = "off"
+nb_merge_streams = True
+
 html_theme = "furo"
 html_title = "skscout"
 html_static_path = ["_static"]
+html_css_files = ["custom.css"]
 html_logo = html_favicon = "_static/skscout.png"
